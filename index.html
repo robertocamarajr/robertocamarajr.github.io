@@ -1,841 +1,223 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Roberto Camara Jr | Content Strategist</title>
-    
-    <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Roberto Camara Jr | Content Strategist">
-    <meta property="og:description" content="Redator, Estrategista de Conteúdo e Gestor de Projetos em Comunicação com mais de 20 anos de experiência">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://robertocamarajr.github.io/">
-    <meta property="og:image" content="https://cdn.glitch.global/9a659de4-0aa2-48c1-8f73-016dc61af7cb/Roberto%20Camara%20Jr%20%20-%20Copy.png?v=1743819707499">
-    
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="Roberto Camara Jr - Redator, Estrategista de Conteúdo e Gestor de Projetos em Comunicação com mais de 20 anos de experiência. Especialista em marketing digital, copywriting e podcasting.">
-    <meta name="keywords" content="redator, copywriter, estrategista de conteúdo, marketing digital, podcasting, comunicação, Salvador, Bahia">
-    <meta name="author" content="Roberto Camara Jr">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Gidole&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <style>
-        /* Reset and Base Styles */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --accent-orange: #eab676;
-            --accent-blue: #abdbe3;
-            --bg-color: #f9f9f9;
-            --text-color: #333;
-            --white: #ffffff;
-            --light-gray: #f5f5f5;
-            --sidebar-width: 300px;
-            --sidebar-mobile-height: 300px;
-            --transition: all 0.3s ease;
-            --shadow-light: 0 4px 10px rgba(0, 0, 0, 0.1);
-            --shadow-hover: 0 6px 15px rgba(0, 0, 0, 0.15);
-            --border-radius: 8px;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Gidole', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* Typography */
-        h1, h2, h3, h4 {
-            margin-bottom: 1rem;
-            font-weight: 700;
-            line-height: 1.2;
-        }
-
-        h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
-        h2 { 
-            font-size: clamp(1.5rem, 4vw, 2rem); 
-            padding-bottom: 0.5rem;
-            border-bottom: 2px solid var(--accent-blue);
-        }
-        h3 { 
-            font-size: clamp(1.2rem, 3vw, 1.5rem); 
-            color: var(--accent-orange);
-        }
-        h4 { font-size: clamp(1rem, 2.5vw, 1.2rem); }
-
-        p {
-            margin-bottom: 1rem;
-        }
-
-        a {
-            color: var(--accent-orange);
-            text-decoration: none;
-            transition: var(--transition);
-        }
-
-        a:hover, a:focus {
-            color: var(--accent-blue);
-            outline: none;
-        }
-
-        section {
-            padding: 2rem 1rem;
-            scroll-margin-top: 1.5rem;
-        }
-
-        .meta {
-            font-family: 'Space Mono', monospace;
-            font-size: 0.9rem;
-            color: #666;
-        }
-
-        /* Layout */
-        .container {
-            display: flex;
-            flex-direction: row;
-            min-height: 100vh;
-        }
-
-        /* Sidebar */
-        .sidebar {
-            width: var(--sidebar-width);
-            background-color: var(--white);
-            border-right: 3px solid var(--accent-blue);
-            padding: 2rem;
-            position: fixed;
-            height: 100vh;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            transition: var(--transition);
-            z-index: 100;
-        }
-
-        .sidebar-content {
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-        }
-
-        /* Profile Section */
-        .profile {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        .profile-image {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            background-color: var(--accent-blue);
-            border: 5px solid var(--accent-orange);
-            margin: 0 auto 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            transition: var(--transition);
-        }
-
-        .profile-image:hover {
-            transform: scale(1.05);
-        }
-
-        .profile-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 50%;
-        }
-
-        /* Contact Info */
-        .contact-info {
-            margin-bottom: 2rem;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            margin-bottom: 1rem;
-            gap: 0.75rem;
-            transition: var(--transition);
-        }
-
-        .contact-item:hover {
-            transform: translateX(5px);
-        }
-
-        .contact-icon {
-            color: var(--accent-orange);
-            width: 20px;
-            text-align: center;
-            flex-shrink: 0;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-
-        .social-icon {
-            font-size: 1.5rem;
-            color: var(--accent-orange);
-            transition: var(--transition);
-            padding: 0.5rem;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .social-icon:hover, .social-icon:focus {
-            color: var(--accent-blue);
-            transform: translateY(-3px);
-            background-color: rgba(234, 182, 118, 0.1);
-        }
-
-        /* Navigation */
-        .nav-links {
-            margin-top: auto;
-        }
-
-        .nav-links ul {
-            list-style: none;
-        }
-
-        .nav-links li {
-            margin-bottom: 0.5rem;
-        }
-
-        .nav-links a {
-            display: block;
-            padding: 0.75rem 0.5rem;
-            border-left: 3px solid transparent;
-            transition: var(--transition);
-            border-radius: 0 var(--border-radius) var(--border-radius) 0;
-        }
-
-        .nav-links a:hover,
-        .nav-links a:focus,
-        .nav-links a.active {
-            border-left-color: var(--accent-orange);
-            background-color: rgba(234, 182, 118, 0.1);
-            padding-left: 1rem;
-        }
-
-        /* Main Content */
-        .main-content {
-            flex: 1;
-            margin-left: var(--sidebar-width);
-        }
-
-        .hero {
-            min-height: 70vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 4rem 2rem;
-            background: linear-gradient(135deg, rgba(171, 219, 227, 0.2), rgba(234, 182, 118, 0.2));
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23eab676' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-            z-index: -1;
-        }
-
-        .hero h1 {
-            margin-bottom: 1rem;
-            animation: fadeInUp 1s ease-out;
-        }
-
-        .hero h2 {
-            border: none;
-            margin-bottom: 0.5rem;
-            animation: fadeInUp 1s ease-out 0.2s both;
-        }
-
-        .hero h3 {
-            margin-bottom: 1.5rem;
-            animation: fadeInUp 1s ease-out 0.4s both;
-        }
-
-        .hero p {
-            max-width: 800px;
-            font-size: 1.1rem;
-            animation: fadeInUp 1s ease-out 0.6s both;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .section-content {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        /* Experience Cards */
-        .experience-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .experience-card {
-            background-color: var(--white);
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow-light);
-            padding: 2rem;
-            transition: var(--transition);
-            border-top: 4px solid var(--accent-blue);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .experience-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--accent-blue), var(--accent-orange));
-            transform: scaleX(0);
-            transition: var(--transition);
-        }
-
-        .experience-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .experience-card:hover {
-            transform: translateY(-8px);
-            box-shadow: var(--shadow-hover);
-        }
-
-        .experience-title {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 1rem;
-            gap: 1rem;
-        }
-
-        .experience-duration {
-            font-family: 'Space Mono', monospace;
-            font-size: 0.8rem;
-            background-color: var(--accent-orange);
-            color: white;
-            padding: 0.4rem 0.8rem;
-            border-radius: 20px;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-
-        .experience-company {
-            font-weight: bold;
-            color: var(--accent-orange);
-            margin-bottom: 0.5rem;
-        }
-
-        .skills-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-top: 1rem;
-        }
-
-        .skill-tag {
-            font-family: 'Space Mono', monospace;
-            font-size: 0.75rem;
-            background-color: rgba(171, 219, 227, 0.3);
-            padding: 0.3rem 0.6rem;
-            border-radius: 15px;
-            transition: var(--transition);
-        }
-
-        .skill-tag:hover {
-            background-color: rgba(171, 219, 227, 0.5);
-            transform: translateY(-2px);
-        }
-
-        /* Credentials */
-        .credentials {
-            margin-top: 2rem;
-        }
-
-        .credentials-list {
-            list-style: none;
-            margin-top: 1rem;
-        }
-
-        .credentials-list li {
-            margin-bottom: 1.5rem;
-            padding: 1rem;
-            background-color: var(--white);
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow-light);
-            transition: var(--transition);
-            border-left: 4px solid var(--accent-blue);
-        }
-
-        .credentials-list li:hover {
-            transform: translateX(5px);
-            box-shadow: var(--shadow-hover);
-        }
-
-        /* Language Skills */
-        .language-skills {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .language-skill {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 1rem;
-            background-color: var(--white);
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow-light);
-            transition: var(--transition);
-        }
-
-        .language-skill:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-hover);
-        }
-
-        .language-name {
-            font-weight: bold;
-            margin-bottom: 0.5rem;
-        }
-
-        .language-level {
-            width: 100px;
-            height: 6px;
-            background-color: #ddd;
-            border-radius: 3px;
-            overflow: hidden;
-            margin-bottom: 0.5rem;
-        }
-
-        .language-progress {
-            height: 100%;
-            background: linear-gradient(90deg, var(--accent-orange), var(--accent-blue));
-            border-radius: 3px;
-            transition: width 1s ease-in-out;
-        }
-
-        /* Mobile menu button */
-        .menu-toggle {
-            display: none;
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 1001;
-            background-color: var(--accent-orange);
-            color: white;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            border: none;
-            cursor: pointer;
-            box-shadow: var(--shadow-light);
-            transition: var(--transition);
-            align-items: center;
-            justify-content: center;
-        }
-
-        .menu-toggle:hover, .menu-toggle:focus {
-            background-color: var(--accent-blue);
-            transform: scale(1.1);
-        }
-
-        /* Portfolio section */
-        .portfolio-heading {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        /* Footer */
-        footer {
-            background-color: #333;
-            color: white;
-            text-align: center;
-            padding: 2rem;
-            margin-top: 2rem;
-        }
-
-        .footer-content {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .back-to-top {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background-color: var(--accent-orange);
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            box-shadow: var(--shadow-light);
-            opacity: 0;
-            transition: var(--transition);
-            pointer-events: none;
-            z-index: 1000;
-        }
-
-        .back-to-top.visible {
-            opacity: 1;
-            pointer-events: all;
-        }
-
-        .back-to-top:hover, .back-to-top:focus {
-            background-color: var(--accent-blue);
-            color: white;
-            transform: translateY(-3px);
-        }
-
-        /* Utility Classes */
-        .bg-light {
-            background-color: var(--light-gray);
-        }
-
-        /* Accessibility */
-        .sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-            white-space: nowrap;
-            border: 0;
-        }
-
-        /* Focus styles */
-        *:focus {
-            outline: 2px solid var(--accent-orange);
-            outline-offset: 2px;
-        }
-
-        /* Responsive Styles */
-        @media (max-width: 1024px) {
-            :root {
-                --sidebar-width: 250px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                flex-direction: column;
-            }
-
-            .sidebar {
-                width: 100%;
-                height: var(--sidebar-mobile-height);
-                position: relative;
-                border-right: none;
-                border-bottom: 3px solid var(--accent-blue);
-                padding: 1rem;
-                overflow: hidden;
-            }
-
-            .sidebar.expanded {
-                height: auto;
-                min-height: 100vh;
-                position: fixed;
-                z-index: 999;
-            }
-
-            .main-content {
-                margin-left: 0;
-            }
-
-            .menu-toggle {
-                display: flex;
-            }
-
-            .experience-grid {
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
-            }
-
-            .language-skills {
-                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-                gap: 1rem;
-            }
-
-            section {
-                padding: 2rem 1rem;
-            }
-
-            .hero {
-                min-height: 50vh;
-                padding: 2rem 1rem;
-            }
-
-            .experience-title {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0.5rem;
-            }
-
-            .experience-duration {
-                align-self: flex-start;
-            }
-        }
-
-        @media (max-width: 480px) {
-            :root {
-                --sidebar-mobile-height: 250px;
-            }
-
-            .profile-image {
-                width: 120px;
-                height: 120px;
-            }
-
-            .experience-card {
-                padding: 1.5rem;
-            }
-
-            .hero {
-                padding: 1.5rem 1rem;
-            }
-        }
-
-        /* Print Styles */
-        @media print {
-            .menu-toggle,
-            .back-to-top,
-            .social-links {
-                display: none;
-            }
-            
-            .sidebar {
-                position: static;
-                width: 100%;
-                height: auto;
-                border-right: none;
-                border-bottom: 2px solid #333;
-            }
-            
-            .main-content {
-                margin-left: 0;
-            }
-            
-            .experience-card {
-                break-inside: avoid;
-            }
-        }
-
-        /* Dark mode support */
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg-color: #1a1a1a;
-                --text-color: #e0e0e0;
-                --white: #2d2d2d;
-                --light-gray: #262626;
-            }
-            
-            .sidebar {
-                background-color: var(--white);
-            }
-            
-            .experience-card,
-            .credentials-list li,
-            .language-skill {
-                background-color: var(--white);
-            }
-        }
-    </style>
-</head>
-
-<body>
-    <button class="menu-toggle" id="menuToggle" aria-label="Abrir/fechar menu">
-        <i class="fas fa-bars"></i>
-    </button>
-
-    <div class="container">
-        <aside class="sidebar" id="sidebar" role="complementary">
-            <div class="sidebar-content">
-                <div class="profile">
-                    <div class="profile-image">
-                        <img src="https://cdn.glitch.global/9a659de4-0aa2-48c1-8f73-016dc61af7cb/Roberto%20Camara%20Jr%20%20-%20Copy.png?v=1743819707499" 
-                             alt="Foto de Roberto Camara Jr" 
-                             loading="lazy">
-                    </div>
-                    <h3>Roberto Camara Jr.</h3>
-                    <p class="meta">Redator | Estrategista de Conteúdo | Gestor de Projetos</p>
-                </div>
-
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <span class="contact-icon"><i class="fas fa-envelope" aria-hidden="true"></i></span>
-                        <a href="mailto:robertocamarajr@duck.com">robertocamarajr@duck.com</a>
-                    </div>
-                    <div class="contact-item">
-                        <span class="contact-icon"><i class="fab fa-whatsapp" aria-hidden="true"></i></span>
-                        <a href="https://wa.me/5571991880851" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-                    </div>
-                    <div class="contact-item">
-                        <span class="contact-icon"><i class="fas fa-globe" aria-hidden="true"></i></span>
-                        <a href="https://roberto-camara-jr.jimdosite.com/" target="_blank" rel="noopener noreferrer">Portfólio</a>
-                    </div>
-                    <div class="contact-item">
-                        <span class="contact-icon"><i class="fas fa-id-card" aria-hidden="true"></i></span>
-                        <a href="https://bit.ly/m/robertocamarajr" target="_blank" rel="noopener noreferrer">Cartão de Visitas</a>
-                    </div>
-                    <div class="contact-item">
-                        <span class="contact-icon"><i class="fab fa-linkedin" aria-hidden="true"></i></span>
-                        <a href="https://www.linkedin.com/in/robertocamarajr" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                    </div>
-                    <div class="social-links">
-                        <a href="https://bsky.app/profile/robertocamarajr.bsky.social" 
-                           class="social-icon" 
-                           target="_blank" 
-                           rel="noopener noreferrer" 
-                           aria-label="Perfil no Bluesky">
-                            <i class="fab fa-bluesky" aria-hidden="true"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <nav class="nav-links" aria-label="Navegação principal">
-                    <ul role="list">
-                        <li><a href="#home" class="active">Home</a></li>
-                        <li><a href="#about">Sobre</a></li>
-                        <li><a href="#experience">Experiência</a></li>
-                        <li><a href="#skills">Habilidades</a></li>
-                        <li><a href="#portfolio">Portfólio</a></li>
-                        <li><a href="#contact">Contato</a></li>
-                    </ul>
-                </nav>
-            </div>
-        </aside>
-
-        <main class="main-content" role="main">
-            <section id="home" class="hero">
-                <h1>Olá, eu sou o Roberto.</h1>
-                <p>Transformo ideias em conversas que fazem sentido. Cada projeto é um exercício de clareza: tirar o excesso, encontrar o tom certo e fazer a mensagem chegar onde precisa. Mais de 20 anos na comunicação me ensinaram que não basta ter as palavras certas — é entender quem está do outro lado, adaptar o ritmo e criar algo que fica na memória.</p>
-                <p>Campanhas, estratégias de conteúdo, textos que provocam reflexão ou ação — tudo com um objetivo: transformar informação em significado e criar conexões que funcionam de verdade.</p>
-                <p class="meta">Salvador, Bahia – Brasil</p>
-            </section>
-
-            <section id="about">
-                <div class="section-content">
-                    <h2>Sobre mim</h2>
-                    <p>Antes da comunicação, fiz um pouco de tudo: cuidei de jardins, trabalhei em fábrica de irrigação e plásticos, tirei leite de vaca (no curral, e sim, dá trabalho). Depois vieram os aeroportos e as Forças Armadas — disciplina, resiliência e trabalho em equipe na prática.</p>
-                    
-                    <p>De volta ao Brasil, fui guia de turismo e professor. Descobri que comunicar não é falar — é criar ponte. É fazer quem ouve entender e se importar. Hoje também faço trabalho voluntário, porque devolver faz parte.</p>
-                    
-                    <p>Ser pai me deu uma aula diária de estratégia, paciência e improviso. Nenhum curso ensina isso.</p>
-
-                    <div class="credentials">
-                        <h3>Educação & Certificações</h3>
-                        <ul class="credentials-list">
-                            <li>
-                                <strong>Métricas e mensuração de resultados no ambiente digital</strong>
-                                <div class="meta">PUCRS | Setembro 2024</div>
-                            </li>
-                            <li>
-                                <strong>Escrita Criativa: técnicas e práticas</strong>
-                                <div class="meta">PUCRS | Agosto 2024</div>
-                            </li>
-                            <li>
-                                <strong>Imersão Inteligência Artificial 2ª Edição</strong>
-                                <div class="meta">Alura/Google | Maio de 2024</div>
-                            </li>
-                            <li>
-                                <strong>Produção de Podcasts nos moldes do Escriba Café</strong>
-                                <div class="meta">Udemy Brasil | Agosto de 2019</div>
-                            </li>
-                            <li>
-                                <strong>Listen Up! How to launch and grow a hit podcast</strong>
-                                <div class="meta">University of Texas/Knight Center for Journalism in the Americas | Agosto de 2018</div>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="language-skills">
-                        <div class="language-skill">
-                            <span class="language-name">Português</span>
-                            <div class="language-level">
-                                <div class="language-progress" style="width: 100%;"></div>
-                            </div>
-                            <span class="meta">Nativo</span>
-                        </div>
-                        <div class="language-skill">
-                            <span class="language-name">Inglês</span>
-                            <div class="language-level">
-                                <div class="language-progress" style="width: 95%;"></div>
-                            </div>
-                            <span class="meta">Fluente</span>
-                        </div>
-                        <div class="language-skill">
-                            <span class="language-name">Hebraico</span>
-                            <div class="language-level">
-                                <div class="language-progress" style="width: 60%;"></div>
-                            </div>
-                            <span class="meta">Intermediário</span>
-                        </div>
-                        <div class="language-skill">
-                            <span class="language-name">Espanhol</span>
-                            <div class="language-level">
-                                <div class="language-progress" style="width: 60%;"></div>
-                            </div>
-                            <span class="meta">Intermediário</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section id="experience" class="bg-light">
-                <div class="section-content">
-                    <h2>Experiência Profissional</h2>
-                    <p>Redação, estratégia, gestão, liderança. O que está aqui é só o resumo — o resto está acumulado na bagagem. No LinkedIn tem a lista completa.</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>Roberto Camara Jr | Content Strategist</p>
+<!-- Open Graph Meta Tags -->
+<p></p>
+<!-- Google Fonts -->
+<p>  </p>
+<!-- Font Awesome -->
+<p><button id="menuToggle" class="menu-toggle"> </button></p>
+<div class="container">
+<aside id="sidebar" class="sidebar">
+<div class="sidebar-content">
+<div class="profile">
+<div class="profile-image"><img style="width: 150px; height: 150x; border-radius: 50%; object-fit: cover; border: 5px solid #eab676; display: block; margin: 0 auto;" src="https://cdn.glitch.global/9a659de4-0aa2-48c1-8f73-016dc61af7cb/Roberto%20Camara%20Jr%20%20-%20Copy.png?v=1743819707499" alt="Foto de Roberto Camara Jr" /></div>
+<h3>Roberto Camara Jr.</h3>
+<p class="meta">Redator | Estrategista de Conte&uacute;do | Gestor de Projetos</p>
+</div>
+<div class="contact-info">
+<div class="contact-item"><a href="mailto:robertocamarajr@duck.com">robertocamarajr@duck.com</a></div>
+<div class="contact-item"><a href="https://wa.me/5571991880851" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
+<div class="contact-item"><a href="https://roberto-camara-jr.jimdosite.com/" target="_blank" rel="noopener noreferrer">Portf&oacute;lio</a></div>
+<div class="contact-item"><a href="https://bit.ly/m/robertocamarajr" target="_blank" rel="noopener noreferrer">Cart&atilde;o de Visitas</a></div>
+<div class="contact-item"><a href="https://www.linkedin.com/in/robertocamarajr" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+<div class="social-links">&nbsp;</div>
+</div>
+<div class="nav-links">
+<ul>
+<li><a class="active" href="#home" target="_blank" rel="noopener noreferrer">Home</a></li>
+<li><a href="#about" target="_blank" rel="noopener noreferrer">Sobre</a></li>
+<li><a href="#experience" target="_blank" rel="noopener noreferrer">Experi&ecirc;ncia</a></li>
+<li><a href="#skills" target="_blank" rel="noopener noreferrer">Habilidades</a></li>
+<li><a href="#portfolio" target="_blank" rel="noopener noreferrer">Portf&oacute;lio</a></li>
+<li><a href="#contact" target="_blank" rel="noopener noreferrer">Contato</a></li>
+</ul>
+</div>
+</div>
+</aside>
+<section id="home" class="hero">
+<h1>Ol&aacute;, eu sou o Roberto.</h1>
+<h2>Tudo bem? Seja bem vind@.</h2>
+<h3>Transformo ideias em hist&oacute;rias e conversas que fazem sentido.</h3>
+<p>Cada projeto &eacute; uma chance de tirar a poeira de conceitos, traduzir sentimento em palavras e criar mensagens que realmente prendem a aten&ccedil;&atilde;o. Depois de 20 anos nisso, aprendi que comunica&ccedil;&atilde;o n&atilde;o &eacute; sobre ter &ldquo;as palavras certas&rdquo; &mdash; &eacute; sobre fazer a pessoa parar de rolar o feed.</p>
+<p>Campanhas, estrat&eacute;gias de conte&uacute;do, textos que cutucam sem pedir desculpas &mdash; o formato muda, mas o objetivo &eacute; o mesmo: transformar informa&ccedil;&atilde;o em significado e criar conex&otilde;es que n&atilde;o soem como marketing de manual.</p>
+<p class="meta">Salvador, Bahia - Brasil</p>
+</section>
+<section id="about">
+<div class="section-content">
+<h2>Sobre mim</h2>
+<p>Antes da comunica&ccedil;&atilde;o, ca&iacute; no mundo. Fui jardineiro, operador de m&aacute;quinas em f&aacute;brica de irriga&ccedil;&atilde;o e pl&aacute;sticos, tirador de leite de vaca (sim, no curral, e n&atilde;o, n&atilde;o &eacute; t&atilde;o buc&oacute;lico quanto parece).</p>
+<p>Depois vieram as For&ccedil;as Armadas e meu tempo como Seguran&ccedil;a em Aeroporto, que me ensinaram disciplina, resili&ecirc;ncia e como trabalhar com gente de todo tipo &mdash; inclusive os que mal sabem operar sequer um grampeador.</p>
+<p>De volta ao Brasil, virei guia de turismo e professor. Descobri que comunicar n&atilde;o &eacute; falar bonito &mdash; &eacute; fazer sentido. Hoje, tamb&eacute;m fa&ccedil;o trabalho volunt&aacute;rio, porque retribuir &eacute; o m&iacute;nimo.</p>
+<p>Ser pai me deu a aula definitiva de estrat&eacute;gia, paci&ecirc;ncia e improviso. Nada como um filho para testar seus limites &mdash; e sua capacidade de negociar sem ref&eacute;m.</p>
+<div class="credentials">
+<h3>Educa&ccedil;&atilde;o &amp; Certifica&ccedil;&otilde;es</h3>
+<p>(O que coube aqui na tela)</p>
+<ul class="credentials-list">
+<li><strong>M&eacute;tricas e mensura&ccedil;&atilde;o de resultados no ambiente digital</strong>
+<div class="meta">PUCRS | Setembro 2024</div>
+</li>
+<li><strong>Escrita Criativa: t&eacute;cnicas e pr&aacute;ticas</strong>
+<div class="meta">PUCRS | Agosto 2024</div>
+</li>
+<li><strong>Imers&atilde;o Intelig&ecirc;ncia Artificial 2&ordf; Edi&ccedil;&atilde;o</strong>
+<div class="meta">Alura/Google | Maio de 2024</div>
+</li>
+<li><strong>Produ&ccedil;&atilde;o de Podcasts nos moldes do Escriba Caf&eacute;</strong>
+<div class="meta">Udemy Brasil | Agosto de 2019</div>
+</li>
+<li><strong>Listen Up! How to launch and grow a hit podcast</strong>
+<div class="meta">University of Texas/Knight Center for Journalism in the Americas | Agosto de 2018</div>
+</li>
+</ul>
+</div>
+<div class="language-skills">
+<div class="language-skill"><span class="language-name">Portugu&ecirc;s</span>
+<div class="language-level">&nbsp;</div>
+<span class="meta">Nativo</span></div>
+<div class="language-skill"><span class="language-name">Ingl&ecirc;s</span>
+<div class="language-level">&nbsp;</div>
+<span class="meta">Fluente</span></div>
+<div class="language-skill"><span class="language-name">Hebraico</span>
+<div class="language-level">&nbsp;</div>
+<span class="meta">Intermedi&aacute;rio</span></div>
+<div class="language-skill"><span class="language-name">Espanhol</span>
+<div class="language-level">&nbsp;</div>
+<span class="meta">Intermedi&aacute;rio</span></div>
+</div>
+</div>
+</section>
+<section id="experience" style="background-color: #f5f5f5;">
+<div class="section-content">
+<h2>Experi&ecirc;ncia Profissional</h2>
+<p>Em minha carreira, aprendi a refinar a arte da reda&ccedil;&atilde;o, da estrat&eacute;gia, da gest&atilde;o e do trabalho em equipe. Mas o que voc&ecirc; v&ecirc; aqui &eacute; s&oacute; a ponta do iceberg&mdash;h&aacute; muito mais experi&ecirc;ncia acumulada ao longo dos anos, que n&atilde;o cabe nesse espa&ccedil;o. Abaixo, um recorte das minhas viv&ecirc;ncias mais recentes e relevantes. No meu LinkedIn, voc&ecirc; encontra uma lista completa.</p>
+<div class="experience-grid">
+<div class="experience-card">
+<div class="experience-title">
+<h3>Redator e Gerente de Conta</h3>
+<span class="experience-duration">2022 - Atual</span></div>
+<p class="experience-company">Comunica</p>
+<p>Cria&ccedil;&atilde;o de campanhas e reda&ccedil;&atilde;o para redes sociais, desenvolvendo procedimentos de gest&atilde;o de clientes e conduzindo an&aacute;lises estrat&eacute;gicas para o setor de sa&uacute;de.</p>
+<div class="skills-list"><span class="skill-tag">Reda&ccedil;&atilde;o para web</span> <span class="skill-tag">Gest&atilde;o de contas</span> <span class="skill-tag">Estrat&eacute;gia digital</span></div>
+</div>
+<div class="experience-card">
+<div class="experience-title">
+<h3>Analista de Comunica&ccedil;&atilde;o</h3>
+<span class="experience-duration">Mar - Jul 2024</span></div>
+<p class="experience-company">Ag&ecirc;ncia P&oacute;lvora</p>
+<p>Produ&ccedil;&atilde;o de conte&uacute;do para blogs, LPs, newsletters e redes sociais. Atendimento de conta-chave para o squad B2B e cria&ccedil;&atilde;o de modelo de tagueamento de materiais.</p>
+<div class="skills-list"><span class="skill-tag">Conte&uacute;do B2B</span> <span class="skill-tag">Email marketing</span> <span class="skill-tag">Reporting</span></div>
+</div>
+<div class="experience-card">
+<div class="experience-title">
+<h3>Editor, Redator e Curador</h3>
+<span class="experience-duration">2009 - 2023</span></div>
+<p class="experience-company">SIB - Sociedade Israelita da Bahia</p>
+<p>Edi&ccedil;&atilde;o da newsletter semanal por mais de 10 anos, produ&ccedil;&atilde;o e apresenta&ccedil;&atilde;o de podcast, reda&ccedil;&atilde;o e edi&ccedil;&atilde;o de posts para blogs.</p>
+<div class="skills-list"><span class="skill-tag">Edi&ccedil;&atilde;o</span> <span class="skill-tag">Podcasting</span> <span class="skill-tag">Newsletter</span></div>
+</div>
+<div class="experience-card">
+<div class="experience-title">
+<h3>Criador e Editor</h3>
+<span class="experience-duration">2019 - 2022</span></div>
+<p class="experience-company">Podcastologia</p>
+<p>Cria&ccedil;&atilde;o de um dos primeiros informativos sobre podcasts no Brasil, reunindo not&iacute;cias, curiosidades e tend&ecirc;ncias do setor.</p>
+<div class="skills-list"><span class="skill-tag">Podcasting</span> <span class="skill-tag">Curadoria</span> <span class="skill-tag">Newsletter</span></div>
+</div>
+</div>
+</div>
+</section>
+<section id="skills">
+<div class="section-content">
+<h2>Habilidades</h2>
+<p>Sabe aquela ideia que parece incr&iacute;vel, mas precisa ser lapidada para realmente brilhar? Pois &eacute;, com mais de duas d&eacute;cadas mergulhado no mundo da comunica&ccedil;&atilde;o, aprendi a transformar conceitos em narrativas envolventes. Meu trabalho &eacute; conectar marcas e pessoas de forma genu&iacute;na, usando estrat&eacute;gias certeiras e um conte&uacute;do que faz sentido de verdade. No fim das contas, comunica&ccedil;&atilde;o eficaz &eacute; sobre criar conex&otilde;es.</p>
+<div class="experience-grid">
+<div class="experience-card">
+<h3>Reda&ccedil;&atilde;o e Cria&ccedil;&atilde;o de Conte&uacute;do</h3>
+<ul>
+<li>Copywriting persuasivo</li>
+<li>Storytelling para marcas</li>
+<li>Produ&ccedil;&atilde;o de conte&uacute;do multiformato</li>
+<li>Blogs, newsletters e redes sociais</li>
+<li>Scripts e roteiros para podcasts</li>
+</ul>
+</div>
+<div class="experience-card">
+<h3>Gest&atilde;o de Comunica&ccedil;&atilde;o e Projetos</h3>
+<ul>
+<li>Desenvolvimento de estrat&eacute;gias digitais</li>
+<li>Execu&ccedil;&atilde;o de planos de comunica&ccedil;&atilde;o</li>
+<li>Coordena&ccedil;&atilde;o de projetos e equipes</li>
+<li>Gerenciamento de crises de comunica&ccedil;&atilde;o</li>
+</ul>
+</div>
+<div class="experience-card">
+<h3>IA Generativa</h3>
+<ul>
+<li>Cria&ccedil;&atilde;o de prompts eficazes para ferramentas como ChatGPT, Claude, Perplexity, Gemini e Copilot</li>
+<li>Aplica&ccedil;&otilde;es em comunica&ccedil;&atilde;o, marketing de conte&uacute;do e automa&ccedil;&atilde;o de intera&ccedil;&otilde;es</li>
+<li>Treinamento de equipes para uso estrat&eacute;gico, criativo e &eacute;tico de IA</li>
+</ul>
+</div>
+<div class="experience-card">
+<h3>Marketing Digital e M&iacute;dias Sociais</h3>
+<ul>
+<li>Cria&ccedil;&atilde;o e otimiza&ccedil;&atilde;o de campanhas</li>
+<li>An&aacute;lise de dados e m&eacute;tricas</li>
+<li>SEO e SEM</li>
+<li>WordPress, Meta Business Suite, MLabs</li>
+</ul>
+</div>
+<div class="experience-card">
+<h3>Soft Skills</h3>
+<ul>
+<li>Comunica&ccedil;&atilde;o clara e eficaz</li>
+<li>Lideran&ccedil;a e trabalho em equipe</li>
+<li>Resolu&ccedil;&atilde;o de problemas</li>
+<li>Adaptabilidade e resili&ecirc;ncia</li>
+<li>Orienta&ccedil;&atilde;o a resultados</li>
+conte&uacute;dos multiformato</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="portfolio" style="background-color: #f5f5f5;">
+<div class="section-content">
+<div class="portfolio-heading">
+<h2>Portf&oacute;lio</h2>
+<p>Conhe&ccedil;a alguns dos projetos que desenvolvi nas &aacute;reas de comunica&ccedil;&atilde;o, marketing digital e produ&ccedil;&atilde;o de conte&uacute;do. Clique nas imagens para acessar o portf&oacute;lio completo.</p>
+</div>
+<div class="experience-grid">
+<div class="experience-card"><a href="https://roberto-camara-jr.jimdosite.com/portfolio/" target="_blank" rel="noopener noreferrer"> <img style="width: 100%; border-radius: 6px;" src="https://picsum.photos/id/1015/400/250" alt="Projeto 1" /></a>
+<h3>Campanhas na &Aacute;rea da Sa&uacute;de</h3>
+</div>
+<div class="experience-card"><a href="https://roberto-camara-jr.jimdosite.com/portfolio/" target="_blank" rel="noopener noreferrer"> <img style="width: 100%; border-radius: 6px;" src="https://picsum.photos/id/1027/400/250" alt="Projeto 2" /></a>
+<h3>Conte&uacute;do B2B e Estrat&eacute;gia</h3>
+</div>
+<div class="experience-card"><a href="https://roberto-camara-jr.jimdosite.com/portfolio/" target="_blank" rel="noopener noreferrer"> <img style="width: 100%; border-radius: 6px;" src="https://picsum.photos/id/1033/400/250" alt="Projeto 3" /></a>
+<h3>Podcasts e Roteiros</h3>
+</div>
+</div>
+</div>
+</section>
+<section id="contact">
+<div class="section-content">
+<h2>Vamos Conversar</h2>
+<p>Estou sempre pronto para novos projetos e parcerias. Se voc&ecirc; est&aacute; em busca de algu&eacute;m com experi&ecirc;ncia em estrat&eacute;gia de conte&uacute;do e comunica&ccedil;&atilde;o digital, Basta chamar. Adoro uma boa conversa&mdash;e, se vier acompanhada de um bom caf&eacute; (com leite e 3 pacotinhos de a&ccedil;&uacute;car - julgue-me depois), melhor ainda!</p>
+<div class="contact-info" style="max-width: 600px; margin: 2rem auto;">
+<div class="contact-item"><a href="mailto:robertocamarajr@duck.com">robertocamarajr@duck.com</a></div>
+<div class="contact-item"><a href="https://wa.me/5571991880851">WhatsApp</a></div>
+<div class="contact-item"><a href="https://roberto-camara-jr.jimdosite.com/" target="_blank" rel="noopener noreferrer">Portf&oacute;lio</a></div>
+<div class="contact-item"><a href="https://bit.ly/m/robertocamarajr" target="_blank" rel="noopener noreferrer">Cart&atilde;o de Visitas</a></div>
+<div class="contact-item"><a href="https://www.linkedin.com/in/robertocamarajr" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+<div class="social-links">&nbsp;</div>
+</div>
+</div>
+</section>
+</div>
+<footer>
+<div class="footer-content">
+<p>&copy; 2025 Roberto Camara Jr. Todos os direitos reservados.</p>
+</div>
+</footer>
+<p>&nbsp;</p>
